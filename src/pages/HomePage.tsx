@@ -2,22 +2,21 @@ import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
 import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
+import ParticleBento from "@/components/showcase/ParticleBento";
 import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import PricingTrayPlans from "@/components/sections/pricing/PricingTrayPlans";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
 
+const WATER_BG = "https://storage.googleapis.com/webild/users/user_3NqvSFWC2rvxYxOX1ZpYRieB3YW/uploaded-1798146501330-ilbnm24o.jpg";
+
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
+      <ScrollToneBackdrop />
 
-      />
-
-      <LoaderChipFill
-        label="AnuweStudio"
-      />
+      <LoaderChipFill label="AnuweStudio" />
 
       <div id="home" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="home">
         <ScreenWellHero
@@ -33,17 +32,17 @@ export default function HomePage() {
             href: "#services"
           }}
           screens={[
+            WATER_BG,
             "https://img.b2bpic.net/free-photo/3d-render-hand-gestures-body-language-elements-set_107791-16379.jpg",
             "https://img.b2bpic.net/free-photo/woman-engaging-with-intelligent-ai-chatbot-complete-work-related-tasks_482257-120931.jpg",
             "https://img.b2bpic.net/free-photo/pregnant-woman-using-laptop-desk_482257-119457.jpg",
             "https://img.b2bpic.net/free-photo/close-up-photo-young-woman-hands-writing-cute-notes-paper-desk-isolated_574295-5238.jpg",
             "https://img.b2bpic.net/free-photo/person-paying-with-its-smartphone-wallet-app_23-2149167299.jpg",
-            "https://img.b2bpic.net/free-photo/nature-ecology-go-green-concept_53876-133663.jpg",
+            WATER_BG,
             "https://img.b2bpic.net/free-photo/template-badge-layout-mock-up-visual-blank-concept_53876-127513.jpg",
             "https://img.b2bpic.net/free-photo/close-up-hands-holding-tablet_23-2149105728.jpg",
             "https://img.b2bpic.net/free-photo/smiling-businesswoman-looking-through-window_1262-1977.jpg",
             "https://img.b2bpic.net/free-photo/portrait-mature-male-freelance-designer-glasses-casual-clothes-standing-modern-co-working-space_176420-7932.jpg",
-            "https://img.b2bpic.net/free-photo/browneyed-shorthaired-young-lady-stylish-floral-summer-dress-looks-into-camera-smiles-gently-poses-cozy-room_197531-29853.jpg",
             "https://img.b2bpic.net/free-photo/3d-render-cursor-hands-with-different-skin-colors_107791-16648.jpg"
           ]}
         />
@@ -122,7 +121,7 @@ export default function HomePage() {
           tag="Услуги под ключ"
           title="Что входит в наш пакет"
           description="Полная цифровизация и упаковка вашего бренда для высокого доверия клиентов и стабильных продаж."
-          backgroundImageSrc="https://img.b2bpic.net/free-photo/nature-ecology-go-green-concept_53876-133663.jpg"
+          backgroundImageSrc={WATER_BG}
           items={[
             {
               tag: "Интеграции",
@@ -178,6 +177,25 @@ export default function HomePage() {
               value: "24/7",
               valueLabel: "техподдержка сайта"
             }
+          ]}
+        />
+      </div>
+
+      <div id="3d-interactive" data-webild-section="ParticleBento" data-webild-section-id="ParticleBento-1" data-section="3d-interactive">
+        <ParticleBento
+          label="3D Интерактив"
+          title="Интерактивные 3D эффекты на вашем сайте"
+          backgroundImageSrc={WATER_BG}
+          primaryButton={{
+            text: "Заказать сайт",
+            href: "#statement-dark-panel-board-1"
+          }}
+          items={[
+            { title: "Цифровая веб-интеграция", shape: "screen", tags: ["bePaid", "Домен"] },
+            { title: "Чистый современный код", shape: "code", tags: ["SEO", "Хостинг"] },
+            { title: "Уникальный брендинг", shape: "pen", tags: ["Логотип", "Дизайн"] },
+            { title: "Онлайн-эквайринг bePaid", shape: "bag", tags: ["Оплата", "Безопасность"] },
+            { title: "Высокая конверсия", shape: "chart", tags: ["Рост", "Результат"] }
           ]}
         />
       </div>
@@ -305,8 +323,8 @@ export default function HomePage() {
             text: "Позвонить",
             href: "#statement-dark-panel-board-1"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/3d-render-cursor-hands-with-different-skin-colors_107791-16648.jpg"
-          imageAlt="3d render of cursor hands"
+          imageSrc={WATER_BG}
+          imageAlt="Водный всплеск AnuweStudio 3D"
         />
       </div>
     </>
