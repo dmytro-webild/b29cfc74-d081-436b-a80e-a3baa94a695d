@@ -84,7 +84,7 @@ export default function HomePage() {
               imageAlt: "Woman engaging with an intelligent AI chatbot to complete work related tasks"
             },
             {
-              tag: "SEO и продвижение",
+              tag: "SEO-оптимизация",
               icon: "search",
               title: "SEO-оптимизация под ключ",
               description: "Комплексная настройка сайта для быстрого индексирования поисковиками и роста органического трафика.",
