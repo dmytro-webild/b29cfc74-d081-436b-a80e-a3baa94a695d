@@ -57,7 +57,7 @@ export default function Layout() {
                   href: "#product"
                 },
                 {
-                  text: "Оплата bePaid",
+                  text: "Веб-аналитика",
                   href: "#services"
                 },
                 {
