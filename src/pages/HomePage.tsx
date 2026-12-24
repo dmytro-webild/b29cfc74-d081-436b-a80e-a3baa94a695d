@@ -22,7 +22,7 @@ export default function HomePage() {
         <ScreenWellHero
           tag="Упаковка бренда и сайтов"
           title="Упакуем ваш бизнес, пусть всем будет радость"
-          description="Разработка сайтов под ключ, уникальный логотип, SEO-оптимизация и подключение онлайн-оплаты bePaid."
+          description="Разработка сайтов под ключ, уникальный логотип и SEO-оптимизация."
           primaryButton={{
             text: "Консультация",
             href: "#statement-dark-panel-board-1"
@@ -64,9 +64,9 @@ export default function HomePage() {
               description: "Бесплатный или собственный домен, защищенный хостинг и полноценная SEO-оптимизация."
             },
             {
-              icon: "CreditCard",
-              title: "Оплата bePaid",
-              description: "Быстрая и безопасная интеграция приема онлайн-платежей с помощью сервиса bePaid."
+              icon: "ShieldCheck",
+              title: "Надежная защита",
+              description: "Защищенный SSL-хостинг и бесперебойная работа вашего веб-сайта."
             }
           ]}
         />
@@ -103,13 +103,13 @@ export default function HomePage() {
               imageAlt: "Close up photo of young woman hands writing cute notes on paper on desk isolated"
             },
             {
-              tag: "Прием платежей",
-              icon: "credit-card",
-              title: "Онлайн-оплата bePaid",
-              description: "Быстрое и безопасное подключение эквайринга bePaid для прямого приема платежей банковскими картами.",
-              note: "Безопасная обработка карт",
+              tag: "Веб-аналитика",
+              icon: "bar-chart",
+              title: "Подключение аналитики",
+              description: "Настройка метрик и аналитики для отслеживания конверсий и поведения посетителей.",
+              note: "Подробные отчеты и статистика",
               imageSrc: "https://img.b2bpic.net/free-photo/person-paying-with-its-smartphone-wallet-app_23-2149167299.jpg",
-              imageAlt: "Person paying with its smartphone wallet app"
+              imageAlt: "Person using smartphone app"
             }
           ]}
         />
@@ -125,14 +125,14 @@ export default function HomePage() {
           items={[
             {
               tag: "Интеграции",
-              title: "Сервисы и онлайн-оплата",
-              description: "Подключаем платежную систему bePaid и аналитику для приема платежей.",
+              title: "Веб-сервисы и аналитика",
+              description: "Подключаем системы аналитики и необходимые веб-сервисы.",
               tags: [
-                "bePaid",
                 "SEO",
                 "Яндекс",
                 "Google",
-                "Домен"
+                "Домен",
+                "Аналитика"
               ]
             },
             {
@@ -191,10 +191,10 @@ export default function HomePage() {
             href: "#statement-dark-panel-board-1"
           }}
           items={[
-            { title: "Цифровая веб-интеграция", shape: "screen", tags: ["bePaid", "Домен"] },
+            { title: "Цифровая веб-интеграция", shape: "screen", tags: ["Сервисы", "Домен"] },
             { title: "Чистый современный код", shape: "code", tags: ["SEO", "Хостинг"] },
             { title: "Уникальный брендинг", shape: "pen", tags: ["Логотип", "Дизайн"] },
-            { title: "Онлайн-эквайринг bePaid", shape: "bag", tags: ["Оплата", "Безопасность"] },
+            { title: "Настройка аналитики", shape: "bag", tags: ["Метрика", "Безопасность"] },
             { title: "Высокая конверсия", shape: "chart", tags: ["Рост", "Результат"] }
           ]}
         />
@@ -224,13 +224,13 @@ export default function HomePage() {
             },
             {
               company: "АвтоТехСервис",
-              quote: "Теперь мой бизнес выглядит солидно. Спасибо за логотип и интеграцию оплаты.",
+              quote: "Теперь мой бизнес выглядит солидно. Спасибо за логотип и отличный сайт.",
               name: "Алексей",
               role: "Предприниматель",
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-mature-male-freelance-designer-glasses-casual-clothes-standing-modern-co-working-space_176420-7932.jpg",
               stats: [
                 {
-                  label: "Интеграция bePaid",
+                  label: "SEO-оптимизация",
                   value: "Под ключ"
                 },
                 {
@@ -289,7 +289,7 @@ export default function HomePage() {
               period: "разово (от)",
               highlighted: true,
               features: [
-                "Интеграция bePaid",
+                "Настройка аналитики",
                 "Логотип в векторе",
                 "Брендированные фото",
                 "Техподдержка 3 мес."

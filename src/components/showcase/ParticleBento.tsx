@@ -29,7 +29,7 @@ type ParticleBentoProps = {
 };
 
 const DEFAULT_ITEMS: ParticleBentoItem[] = [
-  { title: "Онлайн-присутствие", shape: "screen", tags: ["bePaid", "Домен"] },
+  { title: "Онлайн-присутствие", shape: "screen", tags: ["Сервисы", "Домен"] },
   { title: "Уникальный кодинг", shape: "code", tags: ["SEO", "Хостинг"] },
   { title: "Фирменный стиль", shape: "pen", tags: ["Логотип", "Брендинг"] },
   { title: "Прием платежей", shape: "bag", tags: ["Эквайринг", "Безопасность"] },
