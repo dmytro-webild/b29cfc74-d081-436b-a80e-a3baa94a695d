@@ -53,7 +53,7 @@ export default function Layout() {
                   href: "#product"
                 },
                 {
-                  text: "Веб-аналитика",
+                  text: "UI/UX дизайн",
                   href: "#services"
                 },
                 {
