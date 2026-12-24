@@ -102,11 +102,11 @@ export default function HomePage() {
               imageAlt: "Close up photo of young woman hands writing cute notes on paper on desk isolated"
             },
             {
-              tag: "Веб-аналитика",
-              icon: "bar-chart",
-              title: "Подключение аналитики",
-              description: "Настройка метрик и аналитики для отслеживания конверсий и поведения посетителей.",
-              note: "Подробные отчеты и статистика",
+              tag: "Адаптивный дизайн",
+              icon: "smartphone",
+              title: "Адаптивность для всех устройств",
+              description: "Идеальное отображение и безупречная работа сайта на смартфонах, планшетах и компьютерах.",
+              note: "100% удобство использования",
               imageSrc: "https://img.b2bpic.net/free-photo/person-paying-with-its-smartphone-wallet-app_23-2149167299.jpg",
               imageAlt: "Person using smartphone app"
             }
@@ -124,14 +124,14 @@ export default function HomePage() {
           items={[
             {
               tag: "Интеграции",
-              title: "Веб-сервисы и аналитика",
-              description: "Подключаем системы аналитики и необходимые веб-сервисы.",
+              title: "Интеграция веб-сервисов",
+              description: "Подключаем домен, SSL-сертификаты и необходимые сервисы для работы сайта.",
               tags: [
                 "SEO",
                 "Яндекс",
                 "Google",
                 "Домен",
-                "Аналитика"
+                "SSL"
               ]
             },
             {
@@ -193,7 +193,7 @@ export default function HomePage() {
             { title: "Цифровая веб-интеграция", shape: "screen", tags: ["Сервисы", "Домен"] },
             { title: "Чистый современный код", shape: "code", tags: ["SEO", "Хостинг"] },
             { title: "Уникальный брендинг", shape: "pen", tags: ["Логотип", "Дизайн"] },
-            { title: "Настройка аналитики", shape: "bag", tags: ["Метрика", "Безопасность"] },
+            { title: "Защита и безопасность", shape: "bag", tags: ["SSL", "Безопасность"] },
             { title: "Высокая конверсия", shape: "chart", tags: ["Рост", "Результат"] }
           ]}
         />
@@ -228,7 +228,7 @@ export default function HomePage() {
               period: "разово (от)",
               highlighted: true,
               features: [
-                "Настройка аналитики",
+                "Адаптивный дизайн",
                 "Логотип в векторе",
                 "Брендированные фото",
                 "Техподдержка 3 мес."

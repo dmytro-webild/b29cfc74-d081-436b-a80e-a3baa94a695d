@@ -33,7 +33,7 @@ const DEFAULT_ITEMS: ParticleBentoItem[] = [
   { title: "Уникальный кодинг", shape: "code", tags: ["SEO", "Хостинг"] },
   { title: "Фирменный стиль", shape: "pen", tags: ["Логотип", "Брендинг"] },
   { title: "Прием платежей", shape: "bag", tags: ["Эквайринг", "Безопасность"] },
-  { title: "Рост продаж", shape: "chart", tags: ["Конверсии", "Аналитика"] },
+  { title: "Рост продаж", shape: "chart", tags: ["Конверсии", "Результат"] },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
