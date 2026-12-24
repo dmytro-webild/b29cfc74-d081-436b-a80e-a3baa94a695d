@@ -22,10 +22,6 @@ export default function Layout() {
               href: "#services"
             },
             {
-              name: "Отзывы",
-              href: "#customers"
-            },
-            {
               name: "Тарифы",
               href: "#pricing"
             }
@@ -72,10 +68,6 @@ export default function Layout() {
                 {
                   text: "О нас",
                   href: "#about"
-                },
-                {
-                  text: "Отзывы",
-                  href: "#customers"
                 },
                 {
                   text: "Тарифы",

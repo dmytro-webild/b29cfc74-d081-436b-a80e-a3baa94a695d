@@ -3,7 +3,6 @@ import AboutStatementIconRow from "@/components/sections/about/AboutStatementIco
 import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
 import ParticleBento from "@/components/showcase/ParticleBento";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import PricingTrayPlans from "@/components/sections/pricing/PricingTrayPlans";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -196,66 +195,6 @@ export default function HomePage() {
             { title: "Уникальный брендинг", shape: "pen", tags: ["Логотип", "Дизайн"] },
             { title: "Настройка аналитики", shape: "bag", tags: ["Метрика", "Безопасность"] },
             { title: "Высокая конверсия", shape: "chart", tags: ["Рост", "Результат"] }
-          ]}
-        />
-      </div>
-
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Отзывы"
-          title="Нам доверяют успех"
-          items={[
-            {
-              company: "Silk & Style",
-              quote: "AnuweStudio сделали сайт мечты! Работают быстро и профессионально.",
-              name: "Елена",
-              role: "Основатель бренда",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-businesswoman-looking-through-window_1262-1977.jpg",
-              stats: [
-                {
-                  label: "Рост конверсии",
-                  value: "+45%"
-                },
-                {
-                  label: "Срок разработки",
-                  value: "12 дней"
-                }
-              ]
-            },
-            {
-              company: "АвтоТехСервис",
-              quote: "Теперь мой бизнес выглядит солидно. Спасибо за логотип и отличный сайт.",
-              name: "Алексей",
-              role: "Предприниматель",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-mature-male-freelance-designer-glasses-casual-clothes-standing-modern-co-working-space_176420-7932.jpg",
-              stats: [
-                {
-                  label: "SEO-оптимизация",
-                  value: "Под ключ"
-                },
-                {
-                  label: "Рост заявок",
-                  value: "в 2.5 раза"
-                }
-              ]
-            },
-            {
-              company: "Flora Decor",
-              quote: "Индивидуальный подход, это про них. Рекомендую всем!",
-              name: "Мария",
-              role: "Флорист",
-              imageSrc: "https://img.b2bpic.net/free-photo/browneyed-shorthaired-young-lady-stylish-floral-summer-dress-looks-into-camera-smiles-gently-poses-cozy-room_197531-29853.jpg",
-              stats: [
-                {
-                  label: "Готовность сайта",
-                  value: "100%"
-                },
-                {
-                  label: "Оценка работы",
-                  value: "5 из 5"
-                }
-              ]
-            }
           ]}
         />
       </div>
