@@ -137,7 +137,7 @@ const PlanOrderModal = ({ plan, onClose }: PlanOrderModalProps) => {
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder=""
+                  placeholder="Введите ваш email"
                   className={inputClass}
                 />
               </div>
@@ -151,7 +151,7 @@ const PlanOrderModal = ({ plan, onClose }: PlanOrderModalProps) => {
                   name="contact"
                   type="text"
                   required
-                  placeholder=" или @username"
+                  placeholder="Номер телефона или @username"
                   className={inputClass}
                 />
               </div>
