@@ -216,10 +216,6 @@ export default function HomePage() {
                 "SEO-база",
                 "Хостинг на 1 год"
               ],
-              cta: {
-                text: "Выбрать",
-                href: "#statement-dark-panel-board-1"
-              },
               paymentCta: {
                 text: "Оплатить тариф",
                 href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Оплата тарифа Базовый")}`
@@ -237,10 +233,6 @@ export default function HomePage() {
                 "Брендированные фото",
                 "Техподдержка 3 мес."
               ],
-              cta: {
-                text: "Выбрать",
-                href: "#statement-dark-panel-board-1"
-              },
               paymentCta: {
                 text: "Оплатить тариф",
                 href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Оплата тарифа Премиум")}`
