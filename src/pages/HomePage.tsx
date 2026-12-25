@@ -258,10 +258,6 @@ export default function HomePage() {
             text: "Записаться",
             href: "#statement-dark-panel-board-1"
           }}
-          secondaryCta={{
-            text: "Позвонить",
-            href: "#statement-dark-panel-board-1"
-          }}
           imageSrc={WATER_BG}
           imageAlt="Водный всплеск AnuweStudio 3D"
         />
