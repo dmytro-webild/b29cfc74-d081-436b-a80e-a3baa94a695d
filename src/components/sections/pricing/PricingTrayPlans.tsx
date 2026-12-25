@@ -19,7 +19,7 @@ type Plan = {
   features: string[];
   includesPrevious?: boolean;
   highlighted?: boolean;
-  cta: { text: string; href: string };
+  cta?: { text: string; href: string };
   paymentCta?: { text: string; href?: string };
 };
 
@@ -98,35 +98,43 @@ const PricingTrayPlans = ({ tag, title, highlight, description, items, enterpris
                   </p>
                   {plan.period && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{plan.period}</p>}
                 </div>
-                <div className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col gap-3">
-                  <a href={plan.cta.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "w-full")}>
-                    {plan.cta.text}
-                  </a>
-                  {plan.paymentCta &&
-                    (plan.paymentCta.href ? (
-                      <a
-                        href={plan.paymentCta.href}
-                        target={/^https?:\/\//i.test(plan.paymentCta.href) ? "_blank" : undefined}
-                        rel={/^https?:\/\//i.test(plan.paymentCta.href) ? "noopener noreferrer" : undefined}
-                        className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[var(--radius-button)] border border-border bg-background px-5 text-[length:var(--text-body)] leading-[1.5] text-foreground transition-colors duration-300 hover:bg-muted"
-                      >
-                        <CreditCard aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
-                        <span>{plan.paymentCta.text}</span>
-                        {/^https?:\/\//i.test(plan.paymentCta.href) && (
-                          <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 opacity-60" strokeWidth={1.5} />
-                        )}
+                {(plan.cta || plan.paymentCta) && (
+                  <div className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col gap-3">
+                    {plan.cta && (
+                      <a href={plan.cta.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "w-full")}>
+                        {plan.cta.text}
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        className="inline-flex min-h-[3rem] w-full cursor-not-allowed items-center justify-center gap-2 rounded-[var(--radius-button)] border border-border bg-background px-5 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground opacity-80"
-                      >
-                        <CreditCard aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
-                        <span>{plan.paymentCta.text}</span>
-                      </button>
-                    ))}
-                </div>
+                    )}
+                    {plan.paymentCta &&
+                      (plan.paymentCta.href ? (
+                        <a
+                          href={plan.paymentCta.href}
+                          target={/^https?:\/\//i.test(plan.paymentCta.href) ? "_blank" : undefined}
+                          rel={/^https?:\/\//i.test(plan.paymentCta.href) ? "noopener noreferrer" : undefined}
+                          className={
+                            plan.cta
+                              ? "inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[var(--radius-button)] border border-border bg-background px-5 text-[length:var(--text-body)] leading-[1.5] text-foreground transition-colors duration-300 hover:bg-muted"
+                              : cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "w-full")
+                          }
+                        >
+                          {plan.cta && <CreditCard aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />}
+                          <span>{plan.paymentCta.text}</span>
+                          {plan.cta && /^https?:\/\//i.test(plan.paymentCta.href) && (
+                            <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 opacity-60" strokeWidth={1.5} />
+                          )}
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          className="inline-flex min-h-[3rem] w-full cursor-not-allowed items-center justify-center gap-2 rounded-[var(--radius-button)] border border-border bg-background px-5 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground opacity-80"
+                        >
+                          <CreditCard aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+                          <span>{plan.paymentCta.text}</span>
+                        </button>
+                      ))}
+                  </div>
+                )}
                 <ul className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col">
                   {plan.features.map((feature, featureIndex) => {
                     const Icon = plan.includesPrevious && featureIndex === 0 ? Check : Plus;
