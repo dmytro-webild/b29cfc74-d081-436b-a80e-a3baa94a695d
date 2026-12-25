@@ -96,8 +96,8 @@ export default function Layout() {
               title: "Контакты",
               links: [
                 {
-                  text: "info@anuwestudio.by",
-                  href: "mailto:info@anuwestudio.by"
+                  text: "info@anuwestudio.org",
+                  href: "mailto:info@anuwestudio.org"
                 },
                 {
                   text: "Оставить заявку",
