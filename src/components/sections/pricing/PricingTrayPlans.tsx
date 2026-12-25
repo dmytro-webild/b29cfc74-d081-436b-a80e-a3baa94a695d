@@ -1,11 +1,8 @@
-import { useState } from "react";
-import { createPortal } from "react-dom";
 import { Check, Plus } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
-import PlanOrderModal from "@/components/sections/pricing/PlanOrderModal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -23,7 +20,6 @@ type Plan = {
   includesPrevious?: boolean;
   highlighted?: boolean;
   cta: { text: string; href: string };
-  openForm?: boolean;
 };
 
 type Enterprise = {
@@ -46,7 +42,6 @@ type PricingTrayPlansProps = {
 
 const PricingTrayPlans = ({ tag, title, highlight, description, items, enterprise, ariaLabel, className }: PricingTrayPlansProps) => {
   const reduce = useReducedMotion();
-  const [activePlan, setActivePlan] = useState<Plan | null>(null);
   const count = items.length;
   const cols = count === 1 ? "lg:grid-cols-1" : count === 2 ? "lg:grid-cols-2" : count === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-4";
 
@@ -102,20 +97,9 @@ const PricingTrayPlans = ({ tag, title, highlight, description, items, enterpris
                   </p>
                   {plan.period && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{plan.period}</p>}
                 </div>
-                {plan.openForm ? (
-                  <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    onClick={() => setActivePlan(plan)}
-                    className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "mt-[clamp(1.25rem,2.4vw,2rem)] w-full")}
-                  >
-                    {plan.cta.text}
-                  </button>
-                ) : (
-                  <a href={plan.cta.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "mt-[clamp(1.25rem,2.4vw,2rem)] w-full")}>
-                    {plan.cta.text}
-                  </a>
-                )}
+                <a href={plan.cta.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "mt-[clamp(1.25rem,2.4vw,2rem)] w-full")}>
+                  {plan.cta.text}
+                </a>
                 <ul className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col">
                   {plan.features.map((feature, featureIndex) => {
                     const Icon = plan.includesPrevious && featureIndex === 0 ? Check : Plus;
@@ -157,19 +141,6 @@ const PricingTrayPlans = ({ tag, title, highlight, description, items, enterpris
           )}
         </div>
       </div>
-      {typeof document !== "undefined" &&
-        createPortal(
-          <AnimatePresence>
-            {activePlan && (
-              <PlanOrderModal
-                key={activePlan.name}
-                plan={activePlan}
-                onClose={() => setActivePlan(null)}
-              />
-            )}
-          </AnimatePresence>,
-          document.body,
-        )}
     </section>
   );
 };

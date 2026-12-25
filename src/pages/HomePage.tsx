@@ -219,8 +219,7 @@ export default function HomePage() {
               cta: {
                 text: "Выбрать",
                 href: "#statement-dark-panel-board-1"
-              },
-              openForm: true
+              }
             },
             {
               name: "Премиум",
@@ -237,8 +236,7 @@ export default function HomePage() {
               cta: {
                 text: "Выбрать",
                 href: "#statement-dark-panel-board-1"
-              },
-              openForm: true
+              }
             }
           ]}
           enterprise={{
