@@ -219,6 +219,10 @@ export default function HomePage() {
               cta: {
                 text: "Выбрать",
                 href: "#statement-dark-panel-board-1"
+              },
+              paymentCta: {
+                text: "Оплатить тариф",
+                href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Оплата тарифа Базовый")}`
               }
             },
             {
@@ -236,6 +240,10 @@ export default function HomePage() {
               cta: {
                 text: "Выбрать",
                 href: "#statement-dark-panel-board-1"
+              },
+              paymentCta: {
+                text: "Оплатить тариф",
+                href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Оплата тарифа Премиум")}`
               }
             }
           ]}
