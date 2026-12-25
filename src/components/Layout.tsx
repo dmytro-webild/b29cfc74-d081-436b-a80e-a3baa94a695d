@@ -100,10 +100,6 @@ export default function Layout() {
                   href: "mailto:info@anuwestudio.by"
                 },
                 {
-                  text: "+375 (29) 612-34-56",
-                  href: "tel:+375296123456"
-                },
-                {
                   text: "Оставить заявку",
                   href: "#statement-dark-panel-board-1"
                 }
