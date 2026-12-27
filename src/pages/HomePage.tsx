@@ -256,7 +256,7 @@ export default function HomePage() {
           title="Готовы сделать ваш бизнес ярче?"
           primaryCta={{
             text: "Записаться",
-            href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Детели")}`
+            href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Детали")}`
           }}
           imageSrc={WATER_BG}
           imageAlt="Водный всплеск AnuweStudio 3D"
