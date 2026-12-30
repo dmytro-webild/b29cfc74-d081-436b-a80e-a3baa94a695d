@@ -1,4 +1,5 @@
 "use client";
+import { translated } from "../../i18n/runtime";
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
@@ -41,7 +42,7 @@ const MakroTitle = ({ text = "Design that ships", highlight, tag = "h2", classNa
   }, [byLine, text]);
 
   const shown = reduce || (immediate ? mounted : inView);
-  const words = (value: string) => value.split(/\s+/).filter(Boolean).map((word) => ({ word, mark: false }));
+  const words = (value: string) => translated(value).split(/\s+/).filter(Boolean).map((word) => ({ word, mark: false }));
   const at = highlight ? text.indexOf(highlight) : -1;
   const segments = !highlight
     ? [{ value: text, units: words(text) }]
