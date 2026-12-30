@@ -7,7 +7,6 @@ import PricingTrayPlans from "@/components/sections/pricing/PricingTrayPlans";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
-import { useLanguage } from "@/i18n/useLanguage";
 
 const WATER_BG = "https://storage.googleapis.com/webild/users/user_3NqvSFWC2rvxYxOX1ZpYRieB3YW/uploaded-1798146501330-ilbnm24o.jpg";
 
@@ -39,8 +38,6 @@ const SERVICES_IMAGES: Record<number, string> = {
 };
 
 export default function HomePage() {
-  const { t } = useLanguage();
-
   return (
     <>
       <ScrollToneBackdrop />
@@ -49,15 +46,15 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="home">
         <ScreenWellHero
-          tag={t.hero.tag}
-          title={t.hero.title}
-          description={t.hero.description}
+          tag="Упаковка бренда и сайтов"
+          title="Упакуем ваш бизнес, пусть всем будет радость"
+          description="Разработка сайтов под ключ, уникальный логотип и SEO-оптимизация."
           primaryButton={{
-            text: t.hero.primaryButton,
+            text: "Консультация",
             href: "#statement-dark-panel-board-1",
           }}
           secondaryButton={{
-            text: t.hero.secondaryButton,
+            text: "Услуги",
             href: "#services",
           }}
           screens={HERO_SCREENS}
@@ -67,73 +64,184 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
         <AboutStatementIconRow
           className="bg-transparent"
-          ariaLabel={t.about.ariaLabel}
-          title={t.about.title}
-          items={t.about.items}
+          ariaLabel="О студии"
+          title="Ваш бизнес заслуживает идеального лица в сети"
+          items={[
+            {
+              icon: "Palette",
+              title: "Уникальный стиль",
+              description: "Логотип и фирменные изображения, полностью отражающие индивидуальность вашего бренда.",
+            },
+            {
+              icon: "Globe",
+              title: "Хостинг и SEO",
+              description: "Бесплатный или собственный домен, защищенный хостинг и полноценная SEO-оптимизация.",
+            },
+            {
+              icon: "ShieldCheck",
+              title: "Надежная защита",
+              description: "Защищенный SSL-хостинг и бесперебойная работа вашего веб-сайта.",
+            },
+          ]}
         />
       </div>
 
       <div id="product" data-webild-section="FeaturesStackingTilesMakro" data-webild-section-id="FeaturesStackingTilesMakro-1" data-section="product" data-tone="card">
         <FeaturesStackingTilesMakro
-          ariaLabel={t.product.ariaLabel}
-          items={t.product.items.map((item, index) => ({
-            ...item,
-            imageSrc: PRODUCT_IMAGES[index],
-          }))}
+          ariaLabel="Преимущества"
+          items={[
+            {
+              tag: "Домен и хостинг",
+              icon: "globe",
+              title: "Бесплатный домен и хостинг",
+              description: "Подключение вашего домена и надежный защищенный хостинг с ежедневными бэкапами включены в стоимость.",
+              note: "SSL-сертификат и защита включены",
+              imageAlt: "Работа с веб-сервисами и онлайн-инструментами",
+              imageSrc: PRODUCT_IMAGES[0],
+            },
+            {
+              tag: "SEO-оптимизация",
+              icon: "search",
+              title: "SEO-оптимизация под ключ",
+              description: "Комплексная настройка сайта для быстрого индексирования поисковиками и роста органического трафика.",
+              note: "Высокие позиции в поиске",
+              imageAlt: "Специалист настраивает SEO-оптимизацию за ноутбуком",
+              imageSrc: PRODUCT_IMAGES[1],
+            },
+            {
+              tag: "Брендинг и стиль",
+              icon: "palette",
+              title: "Индивидуальный стиль бренда",
+              description: "Создаем логотип и графику, полностью отражающие характер, цветовые решения и индивидуальность компании.",
+              note: "Исходники для сайта и рекламы",
+              imageAlt: "Разработка фирменного стиля и концепции бренда",
+              imageSrc: PRODUCT_IMAGES[2],
+            },
+            {
+              tag: "Адаптивный дизайн",
+              icon: "smartphone",
+              title: "Адаптивность для всех устройств",
+              description: "Идеальное отображение и безупречная работа сайта на смартфонах, планшетах и компьютерах.",
+              note: "100% удобство использования",
+              imageAlt: "Использование адаптивного сайта на смартфоне",
+              imageSrc: PRODUCT_IMAGES[3],
+            },
+          ]}
         />
       </div>
 
       <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
         <FeaturesBentoWidgets
           className="bg-transparent"
-          tag={t.services.tag}
-          title={t.services.title}
-          description={t.services.description}
+          tag="Услуги под ключ"
+          title="Что входит в наш пакет"
+          description="Полная цифровизация и упаковка вашего бренда для высокого доверия клиентов и стабильных продаж."
           backgroundImageSrc={WATER_BG}
-          items={t.services.items.map((item, index) => ({
-            ...item,
-            ...(SERVICES_IMAGES[index] ? { imageSrc: SERVICES_IMAGES[index] } : {}),
-          }))}
+          items={[
+            {
+              tag: "Интеграции",
+              title: "Интеграция веб-сервисов",
+              description: "Подключаем домен, SSL-сертификаты и необходимые сервисы для работы сайта.",
+              tags: ["SEO", "Яндекс", "Google", "Домен", "SSL"],
+            },
+            {
+              title: "Скорость и SEO",
+              description: "Базовая SEO-оптимизация и оптимизация загрузки страниц под ключ.",
+              value: "100%",
+              valueLabel: "оптимизация под Google",
+            },
+            {
+              title: "Индивидуальный дизайн",
+              description: "Логотип и стиль, которые полностью отражают вашу уникальность.",
+              imageAlt: "Макет фирменного бейджа и айдентики",
+              imageSrc: SERVICES_IMAGES[2],
+            },
+            {
+              title: "Состав комплекса",
+              description: "Всё необходимое для быстрого запуска вашего бизнеса в сети.",
+              rows: [
+                { label: "Дизайн логотипа", value: "Включено" },
+                { label: "Защищенный хостинг", value: "Включено" },
+                { label: "Бесплатный домен", value: "Включено" },
+              ],
+            },
+            {
+              title: "Фирменная упаковка",
+              description: "Создаем графику и фирменные изображения для сайта и маркетинга.",
+              imageAlt: "Просмотр фирменного сайта на планшете",
+              imageSrc: SERVICES_IMAGES[4],
+            },
+            {
+              title: "Надежность и поддержка",
+              description: "Сайт размещается на защищенном хостинге с круглосуточной поддержкой.",
+              value: "24/7",
+              valueLabel: "техподдержка сайта",
+            },
+          ]}
         />
       </div>
 
       <div id="3d-interactive" data-webild-section="ParticleBento" data-webild-section-id="ParticleBento-1" data-section="3d-interactive">
         <ParticleBento
-          label={t.interactive.label}
-          title={t.interactive.title}
+          label="3D Интерактив"
+          title="Интерактивные 3D эффекты на вашем сайте"
           backgroundImageSrc={WATER_BG}
           primaryButton={{
-            text: t.interactive.primaryButton,
+            text: "Заказать сайт",
             href: "#statement-dark-panel-board-1",
           }}
-          items={t.interactive.items}
+          items={[
+            { title: "Цифровая веб-интеграция", shape: "screen", tags: ["Сервисы", "Домен"] },
+            { title: "Чистый современный код", shape: "code", tags: ["SEO", "Хостинг"] },
+            { title: "Уникальный брендинг", shape: "pen", tags: ["Логотип", "Дизайн"] },
+            { title: "Защита и безопасность", shape: "bag", tags: ["SSL", "Безопасность"] },
+            { title: "Высокая конверсия", shape: "chart", tags: ["Рост", "Результат"] },
+          ]}
         />
       </div>
 
       <div id="pricing" data-webild-section="PricingTrayPlans" data-webild-section-id="PricingTrayPlans-1" data-section="pricing">
         <PricingTrayPlans
-          tag={t.pricing.tag}
-          title={t.pricing.title}
-          highlight={t.pricing.highlight}
-          description={t.pricing.description}
-          items={t.pricing.plans.map((plan) => ({
-            name: plan.name,
-            description: plan.description,
-            price: plan.price,
-            period: plan.period,
-            highlighted: plan.highlighted,
-            features: plan.features,
-            paymentCta: {
-              text: plan.paymentCtaText,
-              href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent(plan.paymentSubject)}`,
+          tag="Тарифы"
+          title="Выберите свой путь к"
+          highlight="успеху"
+          description="Прозрачные цены на все наши услуги."
+          items={[
+            {
+              name: "Базовый",
+              description: "Идеальный старт для небольшого бизнеса.",
+              price: "$499",
+              period: "разово (от)",
+              features: ["Лендинг до 5 блоков", "SEO-база", "Хостинг на 1 год"],
+              paymentCta: {
+                text: "Оплатить тариф",
+                href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Оплата тарифа Базовый")}`,
+              },
             },
-          }))}
+            {
+              name: "Премиум",
+              description: "Полная упаковка бизнеса и интеграции.",
+              price: "$999",
+              period: "разово (от)",
+              highlighted: true,
+              features: [
+                "Адаптивный дизайн",
+                "Логотип в векторе",
+                "Брендированные фото",
+                "Техподдержка 3 мес.",
+              ],
+              paymentCta: {
+                text: "Оплатить тариф",
+                href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Оплата тарифа Премиум")}`,
+              },
+            },
+          ]}
           enterprise={{
-            label: t.pricing.enterprise.label,
-            title: t.pricing.enterprise.title,
-            description: t.pricing.enterprise.description,
+            label: "Индивидуально",
+            title: "Нужно персональное решение?",
+            description: "Свяжитесь с нами для обсуждения сложных проектов, особых интеграций и индивидуальных условий.",
             cta: {
-              text: t.pricing.enterprise.ctaText,
+              text: "Консультация",
               href: "#statement-dark-panel-board-1",
             },
           }}
@@ -142,13 +250,13 @@ export default function HomePage() {
 
       <div id="statement-dark-panel-board-1" data-webild-section="StatementDarkPanelBoard" data-webild-section-id="StatementDarkPanelBoard-1" data-section="statement-dark-panel-board-1">
         <StatementDarkPanelBoard
-          title={t.statement.title}
+          title="Готовы сделать ваш бизнес ярче?"
           primaryCta={{
-            text: t.statement.primaryCtaText,
-            href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent(t.statement.emailSubject)}`,
+            text: "Записаться",
+            href: `mailto:info@anuwestudio.org?subject=${encodeURIComponent("Детали")}`,
           }}
           imageSrc={WATER_BG}
-          imageAlt={t.statement.imageAlt}
+          imageAlt="Водный всплеск AnuweStudio 3D"
         />
       </div>
     </>
