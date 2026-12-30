@@ -1,5 +1,5 @@
 const SOURCE = "ru";
-const LANGUAGES: string[] = ["ru","en","es","pt","de","fr","el","ar","uk"];
+const LANGUAGES: string[] = ["ru","en","es","pt","de","fr","el","ar","uk","ja","ko","zh"];
 const START = "ru";
 const RTL = ["ar","he","fa","ur"];
 const KEY = "site-lang";
