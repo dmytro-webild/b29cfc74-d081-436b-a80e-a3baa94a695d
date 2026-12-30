@@ -18,12 +18,13 @@ type FooterTrayWordmarkProps = {
   copyright?: string;
   topText?: string;
   ariaLabel?: string;
+  navAriaLabel?: string;
   className?: string;
 };
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 
-const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright, topText = "Back to top", ariaLabel, className }: FooterTrayWordmarkProps) => {
+const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright, topText = "Back to top", ariaLabel, navAriaLabel = "Footer", className }: FooterTrayWordmarkProps) => {
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
@@ -63,7 +64,7 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
           </motion.a>
 
           {shown.length > 0 && (
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2.5rem] sm:grid-cols-4">
+            <nav aria-label={navAriaLabel} className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2.5rem] sm:grid-cols-4">
               {shown.map((column, i) => (
                 <motion.div key={`${i}-${column.title}`} {...rise(0.1 + i * 0.08)} className="flex min-w-0 flex-col gap-[1rem]">
                   <h3 className="text-[length:var(--text-label)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]">{column.title}</h3>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
@@ -11,6 +11,8 @@ interface NavbarFloatingPillProps {
   logoSrc?: string;
   navItems: NavItem[];
   cta?: { text: string; href: string };
+  rightSlot?: ReactNode;
+  ariaLabel?: string;
   menuText?: string;
   closeText?: string;
   introDelay?: number;
@@ -19,7 +21,7 @@ interface NavbarFloatingPillProps {
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
 
-const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0 }: NavbarFloatingPillProps) => {
+const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, rightSlot, ariaLabel = "Main", menuText = "Menu", closeText = "Close", introDelay = 0 }: NavbarFloatingPillProps) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
@@ -48,7 +50,7 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
 
   return (
     <motion.nav
-      aria-label="Main"
+      aria-label={ariaLabel}
       initial={reduce ? false : { opacity: 0, y: -80 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...spring, delay: introDelay }}
@@ -79,6 +81,7 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
           </div>
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
+            {rightSlot}
             {cta && (
               <a href={cta.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
                 {cta.text}
