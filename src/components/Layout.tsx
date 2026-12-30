@@ -1,34 +1,25 @@
 import { Outlet } from "react-router-dom";
 import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
+import LanguageSwitcher from "@/components/kit/LanguageSwitcher";
+import { useLanguage } from "@/i18n/useLanguage";
 
 export default function Layout() {
+  const { t } = useLanguage();
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="white" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarFloatingPill
           brand="AnuweStudio"
-          navItems={[
-            {
-              name: "О студии",
-              href: "#about"
-            },
-            {
-              name: "Преимущества",
-              href: "#product"
-            },
-            {
-              name: "Услуги",
-              href: "#services"
-            },
-            {
-              name: "Тарифы",
-              href: "#pricing"
-            }
-          ]}
+          ariaLabel={t.navbar.ariaLabel}
+          menuText={t.navbar.menuText}
+          closeText={t.navbar.closeText}
+          navItems={t.navbar.navItems}
+          rightSlot={<LanguageSwitcher />}
           cta={{
-            text: "Консультация",
-            href: "#statement-dark-panel-board-1"
+            text: t.navbar.ctaText,
+            href: "#statement-dark-panel-board-1",
           }}
           introDelay={1.2}
         />
@@ -40,74 +31,11 @@ export default function Layout() {
         <FooterTrayWordmark
           brand="AnuweStudio"
           wordmark="AnuweStudio."
-          columns={[
-            {
-              title: "Услуги",
-              links: [
-                {
-                  text: "Создание сайтов",
-                  href: "#services"
-                },
-                {
-                  text: "Дизайн логотипов",
-                  href: "#product"
-                },
-                {
-                  text: "UI/UX дизайн",
-                  href: "#services"
-                },
-                {
-                  text: "SEO-оптимизация",
-                  href: "#product"
-                }
-              ]
-            },
-            {
-              title: "Студия",
-              links: [
-                {
-                  text: "О нас",
-                  href: "#about"
-                },
-                {
-                  text: "Тарифы",
-                  href: "#pricing"
-                }
-              ]
-            },
-            {
-              title: "Навигация",
-              links: [
-                {
-                  text: "Главная",
-                  href: "#home"
-                },
-                {
-                  text: "Преимущества",
-                  href: "#product"
-                },
-                {
-                  text: "Консультация",
-                  href: "#statement-dark-panel-board-1"
-                }
-              ]
-            },
-            {
-              title: "Контакты",
-              links: [
-                {
-                  text: "info@anuwestudio.org",
-                  href: "mailto:info@anuwestudio.org"
-                },
-                {
-                  text: "Оставить заявку",
-                  href: "#statement-dark-panel-board-1"
-                }
-              ]
-            }
-          ]}
-          copyright="© 2026 AnuweStudio. Все права защищены."
-          topText="Наверх"
+          ariaLabel={t.footer.ariaLabel}
+          navAriaLabel={t.footer.navAriaLabel}
+          columns={t.footer.columns}
+          copyright={t.footer.copyright}
+          topText={t.footer.topText}
         />
       </footer>
     </div>

@@ -207,12 +207,14 @@ const ParticleBento = ({
   const gridRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const shapesKey = items.map((item) => item.shape).join(",");
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const host = hostRef.current;
     const grid = gridRef.current;
     if (!host || !grid) return;
+    const shapeTypes = shapesKey ? (shapesKey.split(",") as ParticleShape[]) : [];
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -236,11 +238,11 @@ const ParticleBento = ({
     if (foreground) tint.setStyle(foreground, THREE.LinearSRGBColorSpace);
     const isMobile = window.innerWidth < 768;
     const SHAPE_W = 3.1;
-    const makeShape = (item: ParticleBentoItem) => {
+    const makeShape = (shapeType: ParticleShape) => {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
       camera.position.z = 6.5;
-      const geometry = makeShapeGeometry(item.shape, isMobile ? 3200 : items.length > 3 ? 3800 : 5200, SHAPE_W);
+      const geometry = makeShapeGeometry(shapeType, isMobile ? 3200 : shapeTypes.length > 3 ? 3800 : 5200, SHAPE_W);
       const home = (geometry.attributes.position.array as Float32Array).slice();
       const cloud = new BeadCloud(home, geometry.attributes.aScatter.array as Float32Array, geometry.attributes.aRandom.array as Float32Array, 3);
       const depth = new Float32Array(cloud.count);
@@ -287,10 +289,10 @@ const ParticleBento = ({
     const shapes: ReturnType<typeof makeShape>[] = [];
     let buildTimer = 0;
     const build = (i: number) => {
-      shapes[i] = makeShape(items[i]);
-      if (i + 1 < items.length) buildTimer = window.setTimeout(() => build(i + 1), 0);
+      shapes[i] = makeShape(shapeTypes[i]);
+      if (i + 1 < shapeTypes.length) buildTimer = window.setTimeout(() => build(i + 1), 0);
     };
-    if (items.length) buildTimer = window.setTimeout(() => build(0), 0);
+    if (shapeTypes.length) buildTimer = window.setTimeout(() => build(0), 0);
 
     const rects: { x: number; y: number; w: number; h: number }[] = [];
     const near: boolean[] = [];
@@ -418,7 +420,7 @@ const ParticleBento = ({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [items, still]);
+  }, [shapesKey, still]);
 
   const hasHeader = Boolean(label || title || primaryButton || secondaryButton);
   const row = items.length % 3 === 0;
