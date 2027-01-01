@@ -43,14 +43,14 @@ const MakroTitle = ({ text = "Design that ships", highlight, tag = "h2", classNa
 
   const shown = reduce || (immediate ? mounted : inView);
   const words = (value: string) => translated(value).split(/\s+/).filter(Boolean).map((word) => ({ word, mark: false }));
-  const at = highlight ? text.indexOf(highlight) : -1;
+  const at = highlight ? translated(text).indexOf(translated(highlight)) : -1;
   const segments = !highlight
     ? [{ value: text, units: words(text) }]
     : at >= 0
       ? [
-          { value: text.slice(0, at), units: words(text.slice(0, at)) },
+          { value: translated(text).slice(0, at), units: words(translated(text).slice(0, at)) },
           { value: highlight, units: [{ word: highlight, mark: true }] },
-          { value: text.slice(at + highlight.length), units: words(text.slice(at + highlight.length)) },
+          { value: translated(text).slice(at + translated(highlight).length), units: words(translated(text).slice(at + translated(highlight).length)) },
         ]
       : [
           { value: text, units: words(text) },
